@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mulukanoorvarun.github.io/wellora/sitemap.xml

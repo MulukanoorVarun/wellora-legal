@@ -1,5 +1,6 @@
-// Interactive Wellora theme showcase switcher using actual app previews
+// Interactive Wellora theme showcase + live animated wellness ring demo
 (() => {
+  // 1. Theme Showcase Switcher
   const themes = {
     volt: {
       badge: 'Volt Dark',
@@ -39,4 +40,37 @@
       if (img) img.setAttribute('src', data.img);
     });
   });
+
+  // 2. Live Wellness Ring Demo (Steps, Hydration, Fasting)
+  const ringCircle = document.getElementById('live-ring-circle');
+  const ringValue = document.getElementById('live-ring-value');
+  const ringSub = document.getElementById('live-ring-sub');
+  const demoBtns = document.querySelectorAll('[data-ring-mode]');
+  const circumference = 2 * Math.PI * 76; // r=76
+
+  const ringModes = {
+    steps: { pct: 0.84, value: '8,420', sub: 'Steps · 84% of 10k goal', color: '#C5F36A' },
+    water: { pct: 0.75, value: '1,875 ml', sub: 'Hydration · 75% of 2.5L', color: '#38BDF8' },
+    fasting: { pct: 0.68, value: '11h 02m', sub: '16:8 Fasting · Fat Burn Zone', color: '#F59E0B' },
+  };
+
+  function setRing(key) {
+    const m = ringModes[key];
+    if (!m || !ringCircle) return;
+    ringCircle.style.strokeDasharray = `${circumference}`;
+    ringCircle.style.strokeDashoffset = `${circumference * (1 - m.pct)}`;
+    ringCircle.style.stroke = m.color;
+    if (ringValue) ringValue.textContent = m.value;
+    if (ringSub) ringSub.textContent = m.sub;
+  }
+
+  demoBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      demoBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      setRing(btn.getAttribute('data-ring-mode'));
+    });
+  });
+
+  setRing('steps');
 })();
